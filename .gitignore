@@ -1,0 +1,18 @@
+# Python environment and caches
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Secrets: only .env.example is committed
+.env
+
+# Data stays off GitHub (large files; download from Kaggle instead).
+# The folders themselves are kept via .gitkeep.
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+
+# macOS
+.DS_Store

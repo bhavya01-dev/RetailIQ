@@ -1,0 +1,25 @@
+# CLAUDE.md: RetailIQ
+
+## Project summary
+RetailIQ is an end-to-end analytics project for a resume portfolio, built on the public Olist Brazilian E-Commerce dataset (9 CSV files, ~100k orders, 2016-2018, currency BRL). The owner is a student-level analyst: explain reasoning in plain language so every decision can be defended in an interview.
+
+Pipeline: Olist CSVs -> Python ETL -> MySQL -> SQL analysis -> CSV exports -> Tableau Public -> insights report.
+Tableau Public cannot connect to MySQL, so dashboards are built from CSV exports.
+
+The full design is in docs/architecture.md and is the source of truth. If an instruction conflicts with it, say so and ask.
+Dataset grain, profiling findings and cleaning rules are in docs/dataset.md.
+
+## Working rules
+- Ask before making any assumption that changes the numbers. Do not guess.
+- Show key findings as small tables in the terminal, not walls of text.
+- Do not install anything outside the project virtual environment (.venv).
+- Never put real credentials in any file.
+- Keep code simple and readable over clever.
+- Make small, logical git commits as you go (conventional commit messages, main branch only).
+- Never modify files in data/raw/.
+
+## GitHub safety checks before every push
+1. Run git status and git diff --stat and show what is about to be pushed.
+2. Confirm nothing from data/raw/ or data/processed/ is staged, no .env file, and no passwords, API keys or tokens in staged content (search for "password", "secret", "token", "key").
+3. Confirm no staged file is larger than 5 MB. If one is, stop and ask.
+4. Only then commit and push. Never force-push or rewrite history. If a secret or data file was committed by mistake, stop and tell the owner.
