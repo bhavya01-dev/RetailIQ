@@ -136,7 +136,7 @@ Two analysts can get different answers from the same data if they define terms d
 
 ### 8.1 Which orders count?
 
-- **Sales metrics** count all orders except those with status `canceled` or `unavailable`.
+- **Sales metrics** count all orders except those with status `canceled` or `unavailable`, and except orders with no items (`has_no_items`; 8 such orders remain after the status rule). *Decided at Checkpoint 1.*
 - **Delivery and review metrics** use only `delivered` orders that have a delivery date.
 - The order status chart shows all statuses.
 
@@ -247,7 +247,7 @@ The `tests/` folder holds checks that prove the numbers are right:
 - Row counts match between the CSV files and MySQL tables.
 - Total product sales are identical in pandas, MySQL and the export CSVs, and match the KPI shown in Tableau.
 - No duplicate primary keys and no orphan foreign keys.
-- Every delivered order has a delivery date.
+- Every delivered order has a delivery date or is flagged `is_delivered_without_date` (8 orders in the raw data have no date). *Decided at Checkpoint 1.*
 - The gap between item sales and payment totals is measured and documented.
 
 This reconciliation is one of the strongest things to talk about in an interview.

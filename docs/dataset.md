@@ -105,7 +105,7 @@ It has 1,000,163 rows, of which 261,831 are exact duplicates, covering 19,015 zi
 | Repeat customers about 3% | Confirmed: 3.12% (3.04% sales-eligible) |
 | Zip codes can have leading zeros | Confirmed: 23,995 customer and 1,027 seller zips start with `0`. pandas drops the zero unless the column is read as text (`09790` becomes `9790`). |
 
-## 3. Proposed cleaning rules (awaiting approval)
+## 3. Cleaning rules (approved at Checkpoint 1)
 
 Guiding principle: **flag, don't delete.** No exact duplicate rows exist in any file we use, so **this plan drops 0 rows**, and total product sales stay at 13,591,643.70 BRL before and after cleaning.
 
@@ -133,8 +133,8 @@ Guiding principle: **flag, don't delete.** No exact duplicate rows exist in any 
 | 20 | sellers | Leave city text as is | Only state is used for maps; 24 messy city names noted | 0 |
 | 21 | geolocation | Not cleaned, not written | Out of MVP scope | n/a |
 
-### Open questions for approval
-1. **Rule 16:** are the manual English names for the 2 untranslated categories acceptable?
-2. **Rule 7:** date-inconsistent orders are *flagged but kept in all metrics*. Do you agree?
-3. **Architecture test wording:** section 11 says "every delivered order has a delivery date". That is false for 8 orders. I propose changing it to "every delivered order has a delivery date **or** is flagged `is_delivered_without_date`".
-4. **For the SQL phase (no effect on cleaning):** 8 sales-eligible orders (5 created, 2 invoiced, 1 shipped) have no items. Under the current metric rule they count as orders with 0 sales, which lowers AOV very slightly. Should the "Orders" metric count only orders that have items?
+### Decisions made at Checkpoint 1
+1. **Rule 16 approved:** `portateis_cozinha_e_preparadores_de_alimentos` becomes `portable_kitchen_and_food_preparers`, and `pc_gamer` stays `pc_gamer`. Any other unmatched category keeps its Portuguese name and is logged.
+2. **Rule 7 approved:** date-inconsistent orders are flagged and stay in all metrics.
+3. **Test reworded:** every delivered order has a delivery date or is flagged `is_delivered_without_date` (updated in architecture.md section 11).
+4. **Metric rule changed:** orders with no items (`has_no_items`) are **not** counted in sales metrics, including the order count and AOV. After excluding canceled and unavailable orders, this removes 8 more orders (5 created, 2 invoiced, 1 shipped). They still appear in the order status chart. Updated in architecture.md section 8.1.
