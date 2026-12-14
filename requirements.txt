@@ -5,3 +5,8 @@ matplotlib==3.11.2
 jupyter==1.1.1
 ipykernel==7.4.0
 nbconvert==7.18.0
+# Phase 2: MySQL
+SQLAlchemy==2.1.10
+PyMySQL==1.2.4
+python-dotenv==1.2.4
+cryptography==51.0.1   # needed by PyMySQL for MySQL 8+/9 default authentication (caching_sha2_password)
