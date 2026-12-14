@@ -9,6 +9,11 @@ Tableau Public cannot connect to MySQL, so dashboards are built from CSV exports
 The full design is in docs/architecture.md and is the source of truth. If an instruction conflicts with it, say so and ask.
 Dataset grain, profiling findings and cleaning rules are in docs/dataset.md.
 
+## Current status
+- Phase 1 (setup, profiling, cleaning, validation): done. Cleaned CSVs in data/processed/, 0 rows dropped, 29/29 validation checks pass.
+- Phase 2 (MySQL schema design and load): in progress. Design in docs/schema.md.
+- Next: Phase 3 (SQL analysis queries, reporting views, dashboard exports).
+
 ## Working rules
 - Ask before making any assumption that changes the numbers. Do not guess.
 - Show key findings as small tables in the terminal, not walls of text.
