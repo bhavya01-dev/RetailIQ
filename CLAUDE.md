@@ -11,7 +11,9 @@ Dataset grain, profiling findings and cleaning rules are in docs/dataset.md.
 
 ## Current status
 - Phase 1 (setup, profiling, cleaning, validation): done. Cleaned CSVs in data/processed/, 0 rows dropped, 29/29 validation checks pass.
-- Phase 2 (MySQL schema design and load): in progress. Design in docs/schema.md.
+- Phase 2 (MySQL schema and load): done. Design in docs/schema.md, schema in sql/01_schema.sql, loader src/02_load_mysql.py, 73/73 checks pass with `python src/04_validate.py --mysql --rerun-loader`.
+- MySQL: Community Server 9.6 at /usr/local/mysql (a stopped Homebrew copy also exists, leave it alone). Project user retailiq_app, privileges on retailiq.* only. Settings in .env: never print or read its values; check presence only.
+- src/db.py is the shared connection helper (get_engine) and runs .sql files: `python src/db.py sql/01_schema.sql`.
 - Next: Phase 3 (SQL analysis queries, reporting views, dashboard exports).
 
 ## Working rules
