@@ -1,6 +1,6 @@
 # MySQL schema design
 
-**Status: proposed (Checkpoint A).** Nothing has been created in MySQL yet.
+**Status: approved at Checkpoint A, implemented in [sql/01_schema.sql](../sql/01_schema.sql), loaded and validated at Checkpoint B.** The schema was built exactly as designed; implementation notes are in section 6.
 
 - Database `retailiq`, engine InnoDB, character set `utf8mb4`, collation `utf8mb4_0900_ai_ci` (the MySQL 8+/9 default).
 - Target server: MySQL Community Server 9.6 (already installed and running on the development Mac).
@@ -345,3 +345,29 @@ InnoDB **requires** an index on every foreign key column and creates one automat
 | `order_estimated_delivery_date` as DATE | 0 non-midnight values | ✅ |
 | Every purchase date inside `dim_date` | 2016-09-04 to 2018-10-17, inside 2016–2018 | ✅ |
 | Text lengths | Longest values: city 40, category 46, note 81 | ✅ |
+
+## 6. Implementation notes (Checkpoint B)
+
+**No changes to the approved design.** Every table, type, key, constraint and index was created as written above. These are details of *how* it is built and loaded:
+
+- **Schema script:** `sql/01_schema.sql` drops and recreates the database, so it can be re-run from scratch. It ran cleanly twice. MySQL 9.6 accepted the CHECK constraints, including `REGEXP_LIKE` for zips, and the foreign key on the generated `order_purchase_date` column. A test insert of zip `9790` was rejected by `chk_customer_zip`, and `09790` was accepted.
+- **Stable surrogate keys:** `review_key` and `log_id` are `AUTO_INCREMENT`, but the loader fills them in itself with the row's position in the processed CSV (1, 2, 3 ...). They are therefore identical on every reload, which is what makes the `CHECKSUM TABLE` comparison after a reload meaningful.
+- **Generated column:** the loader never writes `order_purchase_date`. MySQL computes it, and validation confirms it equals `DATE(order_purchase_timestamp)` for every order.
+- **Reload strategy:** `src/02_load_mysql.py` runs as one transaction. It deletes rows from children to parents, inserts from parents to children with foreign-key checks on, runs in strict SQL mode, and commits only at the end. A deliberately bad row (review score 9) was rejected with its CSV row number, and the whole load rolled back with the previous data intact.
+- **Money path:** prices are read from the CSV as text and converted to `Decimal`, never `float`. `SUM(price)` in MySQL equals the CSV total exactly: 13,591,643.70 BRL.
+- **Database user:** the project connects as `retailiq_app`, which has privileges on `retailiq.*` only and no server-wide rights. Credentials live in `.env`, which is not committed.
+
+**Loaded row counts:**
+
+| Table | Rows |
+| --- | ---: |
+| `dim_date` | 1,096 |
+| `dim_customer` | 99,441 |
+| `dim_product` | 32,951 |
+| `dim_seller` | 3,095 |
+| `fact_order` | 99,441 |
+| `fact_order_item` | 112,650 |
+| `fact_payment` | 103,886 |
+| `fact_review` | 99,224 |
+| `etl_quality_log` | 43 |
+| **Total** | **551,827** |
