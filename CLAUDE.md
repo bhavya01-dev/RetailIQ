@@ -14,7 +14,9 @@ Dataset grain, profiling findings and cleaning rules are in docs/dataset.md.
 - Phase 2 (MySQL schema and load): done. Design in docs/schema.md, schema in sql/01_schema.sql, loader src/02_load_mysql.py, 73/73 checks pass with `python src/04_validate.py --mysql --rerun-loader`.
 - MySQL: Community Server 9.6 at /usr/local/mysql (a stopped Homebrew copy also exists, leave it alone). Project user retailiq_app, privileges on retailiq.* only. Settings in .env: never print or read its values; check presence only.
 - src/db.py is the shared connection helper (get_engine) and runs .sql files: `python src/db.py sql/01_schema.sql`.
-- Next: Phase 3 (SQL analysis queries, reporting views, dashboard exports).
+- Phase 3 (SQL analysis, reporting views, dashboard exports, export tests): in progress. Plan in docs/sql_catalog.md. No Tableau work in this phase.
+- Metric rules live in ONE place: the vw_ reporting views (sql/07_reporting_views.sql). Queries and exports read the views instead of re-implementing the rules.
+- pymysql treats % as a parameter marker when SQL is sent through pandas/SQLAlchemy driver calls: write %% or avoid DATE_FORMAT patterns in Python-sent SQL.
 
 ## Working rules
 - Ask before making any assumption that changes the numbers. Do not guess.
