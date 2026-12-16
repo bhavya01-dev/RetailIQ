@@ -88,11 +88,13 @@ Product sales (item price) total **13,591,643.70 BRL**, freight **2,251,909.54**
 | --- | ---: |
 | Payments on the 775 orders with no items (mostly unavailable and canceled) | 162,591.95 |
 | Item value on the 1 order with no payment | −143.46 |
-| 389 orders where payment ≠ price + freight by more than 1 cent | 2,870.86 |
-| Rounding on matching orders | −0.47 |
+| 303 orders where payment ≠ price + freight by more than 1 cent | 2,871.06 |
+| Rounding: 273 orders that differ by exactly 1 cent | −0.67 |
 | **Total** | **165,318.88** |
 
-99.61% of orders that have both items and payments match to the cent. The dataset does not explain the 389 mismatches. Installment interest or vouchers are plausible causes, but we cannot prove it.
+Of the 98,665 orders that have both items and payments, **99.69% (98,362) match within 1 cent**: 98,089 match exactly and 273 differ by exactly 1 cent. The dataset does not explain the 303 mismatches. Installment interest or vouchers are plausible causes, but we cannot prove it.
+
+> **Correction (Phase 3, Checkpoint B).** This section first said **389** mismatched orders (2,870.86 BRL), rounding of −0.47 BRL and a 99.61% match rate. Those figures came from the profiling notebook, which held money as floating-point numbers. A float cannot store most cents exactly: 10.11 − 10.10 comes out as 0.0099999… or 0.0100000…02. So 86 orders that differ by **exactly** 1 cent landed just above the 1-cent tolerance and were counted as mismatches. MySQL stores money as exact `DECIMAL`, and query Q04 (`sql/02_data_quality.sql`) recounted the orders: 303 mismatches and 273 one-cent differences. The **total gap of 165,318.88 BRL is unchanged**, because the 86 orders only moved between two rows of the table above. The notebook's printed output still shows the old float-based figures. It is kept as the original profiling record, and this note supersedes it. Lesson: compare money as exact decimals, never as floats.
 
 ### Geolocation (profiled only)
 It has 1,000,163 rows, of which 261,831 are exact duplicates, covering 19,015 zip prefixes. Some coordinates fall outside Brazil. It is not used in the MVP.

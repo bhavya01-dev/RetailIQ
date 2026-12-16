@@ -124,7 +124,7 @@ ORDER BY orders DESC;
 -- Grain: one row per gap bucket, plus a grand-total row (WITH ROLLUP).
 -- Assumptions: gap = payment_total minus (product_sales + freight_value),
 --   per order, all statuses. Within 1 cent counts as a match (rounding).
---   The dataset cannot prove why 389 orders differ (vouchers and installment
+--   The dataset cannot prove why 303 orders differ (vouchers and installment
 --   interest are plausible), so they are measured, not explained away.
 -- ---------------------------------------------------------------------
 WITH order_gap AS (
