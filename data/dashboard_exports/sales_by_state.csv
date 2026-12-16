@@ -1,0 +1,559 @@
+customer_state,state_name,region,month,is_partial_month,month_status_label,orders,product_sales,freight_value
+AC,Acre,Norte,2017-01-01,0,Complete month,2,589.60,133.54
+AC,Acre,Norte,2017-02-01,0,Complete month,3,450.40,147.00
+AC,Acre,Norte,2017-03-01,0,Complete month,2,455.99,74.19
+AC,Acre,Norte,2017-04-01,0,Complete month,5,1162.38,189.13
+AC,Acre,Norte,2017-05-01,0,Complete month,8,2094.39,277.34
+AC,Acre,Norte,2017-06-01,0,Complete month,4,385.78,124.49
+AC,Acre,Norte,2017-07-01,0,Complete month,5,618.69,175.71
+AC,Acre,Norte,2017-08-01,0,Complete month,4,637.93,127.90
+AC,Acre,Norte,2017-09-01,0,Complete month,5,1786.89,242.34
+AC,Acre,Norte,2017-10-01,0,Complete month,6,735.20,222.97
+AC,Acre,Norte,2017-11-01,0,Complete month,5,649.92,295.24
+AC,Acre,Norte,2017-12-01,0,Complete month,5,1100.78,308.80
+AC,Acre,Norte,2018-01-01,0,Complete month,6,882.94,274.95
+AC,Acre,Norte,2018-02-01,0,Complete month,3,201.83,97.39
+AC,Acre,Norte,2018-03-01,0,Complete month,2,97.80,66.87
+AC,Acre,Norte,2018-04-01,0,Complete month,4,422.98,165.19
+AC,Acre,Norte,2018-05-01,0,Complete month,2,1364.89,136.53
+AC,Acre,Norte,2018-06-01,0,Complete month,3,427.90,169.36
+AC,Acre,Norte,2018-07-01,0,Complete month,4,1469.97,299.98
+AC,Acre,Norte,2018-08-01,0,Complete month,3,446.69,157.83
+AL,Alagoas,Nordeste,2016-10-01,1,Partial month,2,82.49,47.41
+AL,Alagoas,Nordeste,2017-01-01,0,Complete month,2,393.97,60.39
+AL,Alagoas,Nordeste,2017-02-01,0,Complete month,12,2616.03,351.84
+AL,Alagoas,Nordeste,2017-03-01,0,Complete month,10,1174.79,246.71
+AL,Alagoas,Nordeste,2017-04-01,0,Complete month,23,4718.02,657.15
+AL,Alagoas,Nordeste,2017-05-01,0,Complete month,27,4773.24,956.49
+AL,Alagoas,Nordeste,2017-06-01,0,Complete month,10,951.65,317.32
+AL,Alagoas,Nordeste,2017-07-01,0,Complete month,17,2336.09,677.36
+AL,Alagoas,Nordeste,2017-08-01,0,Complete month,18,8972.07,703.43
+AL,Alagoas,Nordeste,2017-09-01,0,Complete month,20,4365.29,826.36
+AL,Alagoas,Nordeste,2017-10-01,0,Complete month,28,5344.36,997.22
+AL,Alagoas,Nordeste,2017-11-01,0,Complete month,26,5936.26,1505.21
+AL,Alagoas,Nordeste,2017-12-01,0,Complete month,12,2223.87,456.89
+AL,Alagoas,Nordeste,2018-01-01,0,Complete month,37,5134.08,1351.82
+AL,Alagoas,Nordeste,2018-02-01,0,Complete month,27,4593.07,1087.78
+AL,Alagoas,Nordeste,2018-03-01,0,Complete month,30,6996.10,1188.49
+AL,Alagoas,Nordeste,2018-04-01,0,Complete month,28,6106.23,1094.98
+AL,Alagoas,Nordeste,2018-05-01,0,Complete month,19,3657.09,736.01
+AL,Alagoas,Nordeste,2018-06-01,0,Complete month,24,3730.60,1122.33
+AL,Alagoas,Nordeste,2018-07-01,0,Complete month,23,3956.23,868.97
+AL,Alagoas,Nordeste,2018-08-01,0,Complete month,16,2253.28,660.43
+AM,Amazonas,Norte,2017-02-01,0,Complete month,8,902.89,219.65
+AM,Amazonas,Norte,2017-03-01,0,Complete month,5,631.39,162.00
+AM,Amazonas,Norte,2017-04-01,0,Complete month,13,836.38,339.85
+AM,Amazonas,Norte,2017-05-01,0,Complete month,9,1072.77,248.91
+AM,Amazonas,Norte,2017-06-01,0,Complete month,1,169.99,34.85
+AM,Amazonas,Norte,2017-07-01,0,Complete month,5,705.60,245.80
+AM,Amazonas,Norte,2017-08-01,0,Complete month,5,1276.60,206.81
+AM,Amazonas,Norte,2017-09-01,0,Complete month,9,1163.28,355.16
+AM,Amazonas,Norte,2017-10-01,0,Complete month,3,70.88,93.68
+AM,Amazonas,Norte,2017-11-01,0,Complete month,10,2635.25,365.76
+AM,Amazonas,Norte,2017-12-01,0,Complete month,6,1029.46,144.16
+AM,Amazonas,Norte,2018-01-01,0,Complete month,12,2925.65,507.81
+AM,Amazonas,Norte,2018-02-01,0,Complete month,8,2028.62,457.96
+AM,Amazonas,Norte,2018-03-01,0,Complete month,9,1118.16,489.08
+AM,Amazonas,Norte,2018-04-01,0,Complete month,6,667.79,225.70
+AM,Amazonas,Norte,2018-05-01,0,Complete month,9,1811.80,369.99
+AM,Amazonas,Norte,2018-06-01,0,Complete month,7,924.72,286.42
+AM,Amazonas,Norte,2018-07-01,0,Complete month,18,2004.91,593.50
+AM,Amazonas,Norte,2018-08-01,0,Complete month,4,380.70,131.80
+AP,Amapá,Norte,2017-02-01,0,Complete month,2,549.85,157.35
+AP,Amapá,Norte,2017-03-01,0,Complete month,3,303.79,109.10
+AP,Amapá,Norte,2017-05-01,0,Complete month,5,1320.38,188.46
+AP,Amapá,Norte,2017-06-01,0,Complete month,2,252.70,117.04
+AP,Amapá,Norte,2017-07-01,0,Complete month,1,259.90,32.49
+AP,Amapá,Norte,2017-08-01,0,Complete month,3,289.79,94.99
+AP,Amapá,Norte,2017-09-01,0,Complete month,2,364.60,134.62
+AP,Amapá,Norte,2017-10-01,0,Complete month,3,1591.85,104.89
+AP,Amapá,Norte,2017-11-01,0,Complete month,4,511.88,177.29
+AP,Amapá,Norte,2017-12-01,0,Complete month,4,601.90,168.66
+AP,Amapá,Norte,2018-01-01,0,Complete month,11,2393.67,395.07
+AP,Amapá,Norte,2018-02-01,0,Complete month,2,1007.90,78.41
+AP,Amapá,Norte,2018-03-01,0,Complete month,5,535.39,169.15
+AP,Amapá,Norte,2018-04-01,0,Complete month,5,822.70,220.10
+AP,Amapá,Norte,2018-05-01,0,Complete month,6,955.68,234.25
+AP,Amapá,Norte,2018-06-01,0,Complete month,2,167.48,80.44
+AP,Amapá,Norte,2018-07-01,0,Complete month,6,1350.84,262.79
+AP,Amapá,Norte,2018-08-01,0,Complete month,2,194.00,63.40
+BA,Bahia,Nordeste,2016-10-01,1,Partial month,4,894.05,101.29
+BA,Bahia,Nordeste,2017-01-01,0,Complete month,25,3956.02,555.35
+BA,Bahia,Nordeste,2017-02-01,0,Complete month,59,7087.68,1547.82
+BA,Bahia,Nordeste,2017-03-01,0,Complete month,89,15727.22,2902.97
+BA,Bahia,Nordeste,2017-04-01,0,Complete month,91,18282.06,2767.75
+BA,Bahia,Nordeste,2017-05-01,0,Complete month,124,16470.42,3609.79
+BA,Bahia,Nordeste,2017-06-01,0,Complete month,105,20988.57,2807.77
+BA,Bahia,Nordeste,2017-07-01,0,Complete month,150,19239.55,3792.56
+BA,Bahia,Nordeste,2017-08-01,0,Complete month,156,26113.27,4306.75
+BA,Bahia,Nordeste,2017-09-01,0,Complete month,170,23947.30,4377.91
+BA,Bahia,Nordeste,2017-10-01,0,Complete month,164,24734.20,4539.45
+BA,Bahia,Nordeste,2017-11-01,0,Complete month,245,29137.89,6708.84
+BA,Bahia,Nordeste,2017-12-01,0,Complete month,192,28372.59,5192.69
+BA,Bahia,Nordeste,2018-01-01,0,Complete month,232,36721.11,7165.80
+BA,Bahia,Nordeste,2018-02-01,0,Complete month,211,31971.71,6080.39
+BA,Bahia,Nordeste,2018-03-01,0,Complete month,248,36810.18,8588.11
+BA,Bahia,Nordeste,2018-04-01,0,Complete month,225,31937.34,6867.51
+BA,Bahia,Nordeste,2018-05-01,0,Complete month,240,35174.44,7394.51
+BA,Bahia,Nordeste,2018-06-01,0,Complete month,201,35099.48,7310.74
+BA,Bahia,Nordeste,2018-07-01,0,Complete month,249,42596.91,8136.51
+BA,Bahia,Nordeste,2018-08-01,0,Complete month,164,21846.84,5045.32
+CE,Ceará,Nordeste,2016-10-01,1,Partial month,7,1689.38,260.40
+CE,Ceará,Nordeste,2017-01-01,0,Complete month,9,1049.49,216.64
+CE,Ceará,Nordeste,2017-02-01,0,Complete month,13,2095.06,388.47
+CE,Ceará,Nordeste,2017-03-01,0,Complete month,26,5969.98,1188.86
+CE,Ceará,Nordeste,2017-04-01,0,Complete month,43,5759.73,1213.76
+CE,Ceará,Nordeste,2017-05-01,0,Complete month,62,10466.27,2162.40
+CE,Ceará,Nordeste,2017-06-01,0,Complete month,45,10060.19,1344.66
+CE,Ceará,Nordeste,2017-07-01,0,Complete month,53,7759.52,2073.69
+CE,Ceará,Nordeste,2017-08-01,0,Complete month,73,10642.66,2315.01
+CE,Ceará,Nordeste,2017-09-01,0,Complete month,77,16891.82,2814.61
+CE,Ceará,Nordeste,2017-10-01,0,Complete month,64,12112.01,2306.38
+CE,Ceará,Nordeste,2017-11-01,0,Complete month,108,18655.44,3876.35
+CE,Ceará,Nordeste,2017-12-01,0,Complete month,81,11116.34,2472.41
+CE,Ceará,Nordeste,2018-01-01,0,Complete month,89,13548.93,3057.21
+CE,Ceará,Nordeste,2018-02-01,0,Complete month,87,11091.77,3051.36
+CE,Ceará,Nordeste,2018-03-01,0,Complete month,98,18385.26,4159.49
+CE,Ceará,Nordeste,2018-04-01,0,Complete month,100,17349.74,3623.84
+CE,Ceará,Nordeste,2018-05-01,0,Complete month,73,11945.51,2583.82
+CE,Ceará,Nordeste,2018-06-01,0,Complete month,74,16549.61,3547.84
+CE,Ceará,Nordeste,2018-07-01,0,Complete month,86,13668.31,3176.82
+CE,Ceará,Nordeste,2018-08-01,0,Complete month,55,9457.04,2424.53
+DF,Distrito Federal,Centro-Oeste,2016-10-01,1,Partial month,6,1043.77,156.34
+DF,Distrito Federal,Centro-Oeste,2017-01-01,0,Complete month,13,1826.63,278.12
+DF,Distrito Federal,Centro-Oeste,2017-02-01,0,Complete month,23,10186.81,542.82
+DF,Distrito Federal,Centro-Oeste,2017-03-01,0,Complete month,55,6879.96,1168.02
+DF,Distrito Federal,Centro-Oeste,2017-04-01,0,Complete month,35,7527.58,1070.78
+DF,Distrito Federal,Centro-Oeste,2017-05-01,0,Complete month,63,7903.28,1281.38
+DF,Distrito Federal,Centro-Oeste,2017-06-01,0,Complete month,70,8325.86,1511.09
+DF,Distrito Federal,Centro-Oeste,2017-07-01,0,Complete month,75,10828.02,2009.67
+DF,Distrito Federal,Centro-Oeste,2017-08-01,0,Complete month,86,9863.81,1814.14
+DF,Distrito Federal,Centro-Oeste,2017-09-01,0,Complete month,96,13319.89,2194.77
+DF,Distrito Federal,Centro-Oeste,2017-10-01,0,Complete month,96,13093.39,2211.75
+DF,Distrito Federal,Centro-Oeste,2017-11-01,0,Complete month,161,26859.84,3872.02
+DF,Distrito Federal,Centro-Oeste,2017-12-01,0,Complete month,131,16965.57,2966.68
+DF,Distrito Federal,Centro-Oeste,2018-01-01,0,Complete month,138,17736.97,2991.34
+DF,Distrito Federal,Centro-Oeste,2018-02-01,0,Complete month,171,21205.38,3523.87
+DF,Distrito Federal,Centro-Oeste,2018-03-01,0,Complete month,150,20955.42,3953.58
+DF,Distrito Federal,Centro-Oeste,2018-04-01,0,Complete month,147,18255.79,3295.95
+DF,Distrito Federal,Centro-Oeste,2018-05-01,0,Complete month,144,25461.49,3736.88
+DF,Distrito Federal,Centro-Oeste,2018-06-01,0,Complete month,150,19985.43,3718.99
+DF,Distrito Federal,Centro-Oeste,2018-07-01,0,Complete month,166,22719.93,4576.94
+DF,Distrito Federal,Centro-Oeste,2018-08-01,0,Complete month,144,19941.63,3565.63
+ES,Espírito Santo,Sudeste,2016-10-01,1,Partial month,4,917.79,149.35
+ES,Espírito Santo,Sudeste,2017-01-01,0,Complete month,11,2255.96,236.62
+ES,Espírito Santo,Sudeste,2017-02-01,0,Complete month,32,3925.59,712.17
+ES,Espírito Santo,Sudeste,2017-03-01,0,Complete month,48,4985.41,1016.86
+ES,Espírito Santo,Sudeste,2017-04-01,0,Complete month,46,5475.20,977.48
+ES,Espírito Santo,Sudeste,2017-05-01,0,Complete month,92,12898.43,2376.71
+ES,Espírito Santo,Sudeste,2017-06-01,0,Complete month,79,10345.83,1997.46
+ES,Espírito Santo,Sudeste,2017-07-01,0,Complete month,82,7219.10,1738.16
+ES,Espírito Santo,Sudeste,2017-08-01,0,Complete month,95,13158.31,2222.29
+ES,Espírito Santo,Sudeste,2017-09-01,0,Complete month,93,11235.95,2078.24
+ES,Espírito Santo,Sudeste,2017-10-01,0,Complete month,100,10380.69,2286.86
+ES,Espírito Santo,Sudeste,2017-11-01,0,Complete month,170,24302.25,4577.68
+ES,Espírito Santo,Sudeste,2017-12-01,0,Complete month,111,12606.65,2113.94
+ES,Espírito Santo,Sudeste,2018-01-01,0,Complete month,145,20095.42,3432.80
+ES,Espírito Santo,Sudeste,2018-02-01,0,Complete month,149,16994.13,3336.85
+ES,Espírito Santo,Sudeste,2018-03-01,0,Complete month,134,17391.77,3212.64
+ES,Espírito Santo,Sudeste,2018-04-01,0,Complete month,142,16542.57,3639.07
+ES,Espírito Santo,Sudeste,2018-05-01,0,Complete month,134,19004.83,3416.02
+ES,Espírito Santo,Sudeste,2018-06-01,0,Complete month,124,17152.96,3563.44
+ES,Espírito Santo,Sudeste,2018-07-01,0,Complete month,123,30146.35,3541.92
+ES,Espírito Santo,Sudeste,2018-08-01,0,Complete month,104,16496.94,2922.34
+GO,Goiás,Centro-Oeste,2016-10-01,1,Partial month,8,984.39,170.28
+GO,Goiás,Centro-Oeste,2017-01-01,0,Complete month,18,4227.49,430.80
+GO,Goiás,Centro-Oeste,2017-02-01,0,Complete month,25,2265.05,633.26
+GO,Goiás,Centro-Oeste,2017-03-01,0,Complete month,50,8704.26,1267.72
+GO,Goiás,Centro-Oeste,2017-04-01,0,Complete month,41,5495.73,1081.60
+GO,Goiás,Centro-Oeste,2017-05-01,0,Complete month,86,16615.97,2412.39
+GO,Goiás,Centro-Oeste,2017-06-01,0,Complete month,79,9395.26,1903.82
+GO,Goiás,Centro-Oeste,2017-07-01,0,Complete month,77,8923.19,1653.78
+GO,Goiás,Centro-Oeste,2017-08-01,0,Complete month,90,13486.90,2832.72
+GO,Goiás,Centro-Oeste,2017-09-01,0,Complete month,87,13889.54,2468.81
+GO,Goiás,Centro-Oeste,2017-10-01,0,Complete month,106,16591.05,2686.64
+GO,Goiás,Centro-Oeste,2017-11-01,0,Complete month,156,21079.19,3997.05
+GO,Goiás,Centro-Oeste,2017-12-01,0,Complete month,127,15861.82,2742.36
+GO,Goiás,Centro-Oeste,2018-01-01,0,Complete month,145,16759.19,3260.31
+GO,Goiás,Centro-Oeste,2018-02-01,0,Complete month,149,17921.00,3618.63
+GO,Goiás,Centro-Oeste,2018-03-01,0,Complete month,146,19347.80,4289.25
+GO,Goiás,Centro-Oeste,2018-04-01,0,Complete month,134,19087.44,3439.10
+GO,Goiás,Centro-Oeste,2018-05-01,0,Complete month,138,24194.24,3675.00
+GO,Goiás,Centro-Oeste,2018-06-01,0,Complete month,105,14358.06,3023.25
+GO,Goiás,Centro-Oeste,2018-07-01,0,Complete month,114,20653.90,3911.48
+GO,Goiás,Centro-Oeste,2018-08-01,0,Complete month,117,18028.99,3175.66
+MA,Maranhão,Nordeste,2016-10-01,1,Partial month,4,704.26,294.59
+MA,Maranhão,Nordeste,2017-01-01,0,Complete month,7,618.09,180.01
+MA,Maranhão,Nordeste,2017-02-01,0,Complete month,11,895.28,299.95
+MA,Maranhão,Nordeste,2017-03-01,0,Complete month,22,1950.80,771.35
+MA,Maranhão,Nordeste,2017-04-01,0,Complete month,26,3243.42,741.49
+MA,Maranhão,Nordeste,2017-05-01,0,Complete month,32,3300.08,1021.62
+MA,Maranhão,Nordeste,2017-06-01,0,Complete month,17,1779.30,578.93
+MA,Maranhão,Nordeste,2017-07-01,0,Complete month,39,6481.34,1460.00
+MA,Maranhão,Nordeste,2017-08-01,0,Complete month,38,5999.23,1626.71
+MA,Maranhão,Nordeste,2017-09-01,0,Complete month,42,9519.25,1821.44
+MA,Maranhão,Nordeste,2017-10-01,0,Complete month,48,10335.80,2191.18
+MA,Maranhão,Nordeste,2017-11-01,0,Complete month,55,10002.49,2451.55
+MA,Maranhão,Nordeste,2017-12-01,0,Complete month,41,5820.14,1722.81
+MA,Maranhão,Nordeste,2018-01-01,0,Complete month,56,8713.51,2405.26
+MA,Maranhão,Nordeste,2018-02-01,0,Complete month,55,9877.81,2582.11
+MA,Maranhão,Nordeste,2018-03-01,0,Complete month,53,8355.74,2678.02
+MA,Maranhão,Nordeste,2018-04-01,0,Complete month,46,7929.93,2093.60
+MA,Maranhão,Nordeste,2018-05-01,0,Complete month,32,7084.04,1505.51
+MA,Maranhão,Nordeste,2018-06-01,0,Complete month,42,5979.48,1985.09
+MA,Maranhão,Nordeste,2018-07-01,0,Complete month,40,6455.43,1905.96
+MA,Maranhão,Nordeste,2018-08-01,0,Complete month,30,4246.20,1079.16
+MG,Minas Gerais,Sudeste,2016-10-01,1,Partial month,39,4652.22,776.14
+MG,Minas Gerais,Sudeste,2017-01-01,0,Complete month,106,16241.69,2374.27
+MG,Minas Gerais,Sudeste,2017-02-01,0,Complete month,250,29556.38,5554.55
+MG,Minas Gerais,Sudeste,2017-03-01,0,Complete month,350,41639.10,7880.74
+MG,Minas Gerais,Sudeste,2017-04-01,0,Complete month,273,39780.97,5801.67
+MG,Minas Gerais,Sudeste,2017-05-01,0,Complete month,420,49648.35,8714.67
+MG,Minas Gerais,Sudeste,2017-06-01,0,Complete month,359,46397.03,8168.31
+MG,Minas Gerais,Sudeste,2017-07-01,0,Complete month,443,54601.08,9913.30
+MG,Minas Gerais,Sudeste,2017-08-01,0,Complete month,463,59302.50,10355.76
+MG,Minas Gerais,Sudeste,2017-09-01,0,Complete month,499,72467.03,11489.19
+MG,Minas Gerais,Sudeste,2017-10-01,0,Complete month,549,81546.40,12470.71
+MG,Minas Gerais,Sudeste,2017-11-01,0,Complete month,930,133533.66,21578.24
+MG,Minas Gerais,Sudeste,2017-12-01,0,Complete month,681,93138.31,14563.64
+MG,Minas Gerais,Sudeste,2018-01-01,0,Complete month,855,114504.17,19186.42
+MG,Minas Gerais,Sudeste,2018-02-01,0,Complete month,795,107349.02,17481.61
+MG,Minas Gerais,Sudeste,2018-03-01,0,Complete month,875,119930.34,21732.05
+MG,Minas Gerais,Sudeste,2018-04-01,0,Complete month,786,111476.48,19109.98
+MG,Minas Gerais,Sudeste,2018-05-01,0,Complete month,757,102696.27,17868.00
+MG,Minas Gerais,Sudeste,2018-06-01,0,Complete month,714,105757.72,19601.25
+MG,Minas Gerais,Sudeste,2018-07-01,0,Complete month,649,93592.96,16624.45
+MG,Minas Gerais,Sudeste,2018-08-01,0,Complete month,703,95696.52,18321.28
+MS,Mato Grosso do Sul,Centro-Oeste,2017-01-01,0,Complete month,1,149.00,21.36
+MS,Mato Grosso do Sul,Centro-Oeste,2017-02-01,0,Complete month,11,7519.79,391.15
+MS,Mato Grosso do Sul,Centro-Oeste,2017-03-01,0,Complete month,19,6452.55,540.35
+MS,Mato Grosso do Sul,Centro-Oeste,2017-04-01,0,Complete month,15,1904.06,304.38
+MS,Mato Grosso do Sul,Centro-Oeste,2017-05-01,0,Complete month,27,3387.34,571.26
+MS,Mato Grosso do Sul,Centro-Oeste,2017-06-01,0,Complete month,27,3807.42,635.24
+MS,Mato Grosso do Sul,Centro-Oeste,2017-07-01,0,Complete month,25,3722.94,582.90
+MS,Mato Grosso do Sul,Centro-Oeste,2017-08-01,0,Complete month,24,3841.62,627.02
+MS,Mato Grosso do Sul,Centro-Oeste,2017-09-01,0,Complete month,32,4902.71,666.77
+MS,Mato Grosso do Sul,Centro-Oeste,2017-10-01,0,Complete month,33,6267.84,1033.93
+MS,Mato Grosso do Sul,Centro-Oeste,2017-11-01,0,Complete month,46,6249.78,1166.69
+MS,Mato Grosso do Sul,Centro-Oeste,2017-12-01,0,Complete month,36,5408.25,806.25
+MS,Mato Grosso do Sul,Centro-Oeste,2018-01-01,0,Complete month,70,10100.76,1929.12
+MS,Mato Grosso do Sul,Centro-Oeste,2018-02-01,0,Complete month,64,8593.19,1532.97
+MS,Mato Grosso do Sul,Centro-Oeste,2018-03-01,0,Complete month,58,7398.98,1634.16
+MS,Mato Grosso do Sul,Centro-Oeste,2018-04-01,0,Complete month,43,5875.85,1177.29
+MS,Mato Grosso do Sul,Centro-Oeste,2018-05-01,0,Complete month,44,9923.06,1136.67
+MS,Mato Grosso do Sul,Centro-Oeste,2018-06-01,0,Complete month,49,8887.25,1878.50
+MS,Mato Grosso do Sul,Centro-Oeste,2018-07-01,0,Complete month,49,6810.83,1484.51
+MS,Mato Grosso do Sul,Centro-Oeste,2018-08-01,0,Complete month,35,5551.43,1000.52
+MT,Mato Grosso,Centro-Oeste,2016-10-01,1,Partial month,2,327.79,174.84
+MT,Mato Grosso,Centro-Oeste,2017-01-01,0,Complete month,11,1976.64,327.05
+MT,Mato Grosso,Centro-Oeste,2017-02-01,0,Complete month,17,2988.40,594.96
+MT,Mato Grosso,Centro-Oeste,2017-03-01,0,Complete month,16,2157.09,545.46
+MT,Mato Grosso,Centro-Oeste,2017-04-01,0,Complete month,27,3724.50,797.23
+MT,Mato Grosso,Centro-Oeste,2017-05-01,0,Complete month,37,6731.11,949.46
+MT,Mato Grosso,Centro-Oeste,2017-06-01,0,Complete month,25,4326.53,599.72
+MT,Mato Grosso,Centro-Oeste,2017-07-01,0,Complete month,38,10288.68,1060.25
+MT,Mato Grosso,Centro-Oeste,2017-08-01,0,Complete month,38,6709.45,1122.44
+MT,Mato Grosso,Centro-Oeste,2017-09-01,0,Complete month,35,6940.91,1325.01
+MT,Mato Grosso,Centro-Oeste,2017-10-01,0,Complete month,50,10749.01,2143.87
+MT,Mato Grosso,Centro-Oeste,2017-11-01,0,Complete month,74,11431.70,1998.67
+MT,Mato Grosso,Centro-Oeste,2017-12-01,0,Complete month,50,9626.20,1577.90
+MT,Mato Grosso,Centro-Oeste,2018-01-01,0,Complete month,84,12134.70,2355.61
+MT,Mato Grosso,Centro-Oeste,2018-02-01,0,Complete month,67,8172.69,1674.59
+MT,Mato Grosso,Centro-Oeste,2018-03-01,0,Complete month,55,8638.73,1853.69
+MT,Mato Grosso,Centro-Oeste,2018-04-01,0,Complete month,65,11544.39,2207.98
+MT,Mato Grosso,Centro-Oeste,2018-05-01,0,Complete month,66,12261.85,2528.04
+MT,Mato Grosso,Centro-Oeste,2018-06-01,0,Complete month,58,10335.29,2673.26
+MT,Mato Grosso,Centro-Oeste,2018-07-01,0,Complete month,47,10599.64,2046.02
+MT,Mato Grosso,Centro-Oeste,2018-08-01,0,Complete month,40,4648.23,1135.53
+PA,Pará,Norte,2016-10-01,1,Partial month,4,1087.60,195.49
+PA,Pará,Norte,2017-01-01,0,Complete month,12,2226.27,551.50
+PA,Pará,Norte,2017-02-01,0,Complete month,25,9901.49,1056.72
+PA,Pará,Norte,2017-03-01,0,Complete month,35,7647.77,1424.97
+PA,Pará,Norte,2017-04-01,0,Complete month,36,4776.15,1332.06
+PA,Pará,Norte,2017-05-01,0,Complete month,35,5404.14,1166.56
+PA,Pará,Norte,2017-06-01,0,Complete month,38,5730.27,1188.32
+PA,Pará,Norte,2017-07-01,0,Complete month,39,5459.01,1310.95
+PA,Pará,Norte,2017-08-01,0,Complete month,58,14765.20,2390.33
+PA,Pará,Norte,2017-09-01,0,Complete month,41,6218.39,1513.35
+PA,Pará,Norte,2017-10-01,0,Complete month,53,6751.58,2016.86
+PA,Pará,Norte,2017-11-01,0,Complete month,70,11704.43,2727.15
+PA,Pará,Norte,2017-12-01,0,Complete month,58,10420.23,1962.17
+PA,Pará,Norte,2018-01-01,0,Complete month,69,13987.87,2745.93
+PA,Pará,Norte,2018-02-01,0,Complete month,58,8943.61,2051.10
+PA,Pará,Norte,2018-03-01,0,Complete month,73,13208.78,3196.60
+PA,Pará,Norte,2018-04-01,0,Complete month,71,11649.76,2839.29
+PA,Pará,Norte,2018-05-01,0,Complete month,40,7455.64,1704.91
+PA,Pará,Norte,2018-06-01,0,Complete month,54,9358.21,2592.34
+PA,Pará,Norte,2018-07-01,0,Complete month,57,13195.94,2655.70
+PA,Pará,Norte,2018-08-01,0,Complete month,43,8928.78,2037.12
+PB,Paraíba,Nordeste,2016-10-01,1,Partial month,1,49.90,24.84
+PB,Paraíba,Nordeste,2017-01-01,0,Complete month,2,409.80,53.33
+PB,Paraíba,Nordeste,2017-02-01,0,Complete month,12,2169.73,374.57
+PB,Paraíba,Nordeste,2017-03-01,0,Complete month,16,4387.99,548.42
+PB,Paraíba,Nordeste,2017-04-01,0,Complete month,20,2957.37,605.31
+PB,Paraíba,Nordeste,2017-05-01,0,Complete month,18,2899.21,599.22
+PB,Paraíba,Nordeste,2017-06-01,0,Complete month,23,6182.92,1221.78
+PB,Paraíba,Nordeste,2017-07-01,0,Complete month,26,4241.06,1285.97
+PB,Paraíba,Nordeste,2017-08-01,0,Complete month,16,2324.77,728.34
+PB,Paraíba,Nordeste,2017-09-01,0,Complete month,28,5499.28,1361.10
+PB,Paraíba,Nordeste,2017-10-01,0,Complete month,29,10284.31,1313.14
+PB,Paraíba,Nordeste,2017-11-01,0,Complete month,29,4567.39,1374.60
+PB,Paraíba,Nordeste,2017-12-01,0,Complete month,37,5585.56,1430.69
+PB,Paraíba,Nordeste,2018-01-01,0,Complete month,31,6800.29,1222.23
+PB,Paraíba,Nordeste,2018-02-01,0,Complete month,35,4750.80,1592.12
+PB,Paraíba,Nordeste,2018-03-01,0,Complete month,39,6087.00,1980.23
+PB,Paraíba,Nordeste,2018-04-01,0,Complete month,31,4413.14,1370.30
+PB,Paraíba,Nordeste,2018-05-01,0,Complete month,29,4860.44,1049.15
+PB,Paraíba,Nordeste,2018-06-01,0,Complete month,28,12993.83,1227.30
+PB,Paraíba,Nordeste,2018-07-01,0,Complete month,52,15657.68,4797.43
+PB,Paraíba,Nordeste,2018-08-01,0,Complete month,29,7751.63,1489.30
+PE,Pernambuco,Nordeste,2016-10-01,1,Partial month,7,1369.10,319.39
+PE,Pernambuco,Nordeste,2017-01-01,0,Complete month,9,1884.48,267.45
+PE,Pernambuco,Nordeste,2017-02-01,0,Complete month,20,2781.91,538.11
+PE,Pernambuco,Nordeste,2017-03-01,0,Complete month,41,6648.05,1725.67
+PE,Pernambuco,Nordeste,2017-04-01,0,Complete month,39,3810.32,1056.21
+PE,Pernambuco,Nordeste,2017-05-01,0,Complete month,67,10419.70,2517.33
+PE,Pernambuco,Nordeste,2017-06-01,0,Complete month,45,5804.58,1756.87
+PE,Pernambuco,Nordeste,2017-07-01,0,Complete month,73,9880.42,2528.96
+PE,Pernambuco,Nordeste,2017-08-01,0,Complete month,85,13074.25,2684.53
+PE,Pernambuco,Nordeste,2017-09-01,0,Complete month,76,15077.51,2580.88
+PE,Pernambuco,Nordeste,2017-10-01,0,Complete month,80,17426.89,3046.45
+PE,Pernambuco,Nordeste,2017-11-01,0,Complete month,126,19658.24,4660.90
+PE,Pernambuco,Nordeste,2017-12-01,0,Complete month,103,16128.61,3590.93
+PE,Pernambuco,Nordeste,2018-01-01,0,Complete month,104,14993.43,3543.19
+PE,Pernambuco,Nordeste,2018-02-01,0,Complete month,124,17283.73,3572.87
+PE,Pernambuco,Nordeste,2018-03-01,0,Complete month,108,22861.39,4159.47
+PE,Pernambuco,Nordeste,2018-04-01,0,Complete month,114,17662.61,4577.86
+PE,Pernambuco,Nordeste,2018-05-01,0,Complete month,106,13774.93,3013.35
+PE,Pernambuco,Nordeste,2018-06-01,0,Complete month,94,14790.73,3743.40
+PE,Pernambuco,Nordeste,2018-07-01,0,Complete month,137,24482.03,5843.32
+PE,Pernambuco,Nordeste,2018-08-01,0,Complete month,85,11927.03,3551.26
+PI,Piauí,Nordeste,2016-10-01,1,Partial month,1,210.00,36.09
+PI,Piauí,Nordeste,2017-01-01,0,Complete month,7,1250.85,203.13
+PI,Piauí,Nordeste,2017-02-01,0,Complete month,11,3043.79,538.06
+PI,Piauí,Nordeste,2017-03-01,0,Complete month,13,2106.50,530.25
+PI,Piauí,Nordeste,2017-04-01,0,Complete month,13,2496.93,358.10
+PI,Piauí,Nordeste,2017-05-01,0,Complete month,25,5972.80,970.89
+PI,Piauí,Nordeste,2017-06-01,0,Complete month,14,2147.47,479.49
+PI,Piauí,Nordeste,2017-07-01,0,Complete month,20,2202.01,736.76
+PI,Piauí,Nordeste,2017-08-01,0,Complete month,22,4626.40,1081.22
+PI,Piauí,Nordeste,2017-09-01,0,Complete month,23,3146.36,765.58
+PI,Piauí,Nordeste,2017-10-01,0,Complete month,23,4047.04,908.00
+PI,Piauí,Nordeste,2017-11-01,0,Complete month,31,2707.81,1097.58
+PI,Piauí,Nordeste,2017-12-01,0,Complete month,23,2646.92,861.56
+PI,Piauí,Nordeste,2018-01-01,0,Complete month,47,6724.17,1853.11
+PI,Piauí,Nordeste,2018-02-01,0,Complete month,33,4360.72,1486.74
+PI,Piauí,Nordeste,2018-03-01,0,Complete month,34,6557.29,1601.54
+PI,Piauí,Nordeste,2018-04-01,0,Complete month,37,10774.93,2136.84
+PI,Piauí,Nordeste,2018-05-01,0,Complete month,31,6845.70,1801.93
+PI,Piauí,Nordeste,2018-06-01,0,Complete month,29,4845.70,1154.26
+PI,Piauí,Nordeste,2018-07-01,0,Complete month,32,6933.47,1537.64
+PI,Piauí,Nordeste,2018-08-01,0,Complete month,21,3013.23,966.61
+PR,Paraná,Sul,2016-10-01,1,Partial month,19,2004.61,470.49
+PR,Paraná,Sul,2016-12-01,1,Partial month,1,10.90,8.72
+PR,Paraná,Sul,2017-01-01,0,Complete month,64,5321.63,980.80
+PR,Paraná,Sul,2017-02-01,0,Complete month,111,18118.81,2673.24
+PR,Paraná,Sul,2017-03-01,0,Complete month,125,15733.30,2693.28
+PR,Paraná,Sul,2017-04-01,0,Complete month,114,15958.09,2498.04
+PR,Paraná,Sul,2017-05-01,0,Complete month,211,31682.90,4507.56
+PR,Paraná,Sul,2017-06-01,0,Complete month,170,21538.18,4404.15
+PR,Paraná,Sul,2017-07-01,0,Complete month,197,24569.00,4551.86
+PR,Paraná,Sul,2017-08-01,0,Complete month,221,28526.77,4886.09
+PR,Paraná,Sul,2017-09-01,0,Complete month,179,22575.58,3943.15
+PR,Paraná,Sul,2017-10-01,0,Complete month,202,33100.66,4823.95
+PR,Paraná,Sul,2017-11-01,0,Complete month,371,46853.49,8619.54
+PR,Paraná,Sul,2017-12-01,0,Complete month,264,30122.83,5287.05
+PR,Paraná,Sul,2018-01-01,0,Complete month,374,44836.40,7764.72
+PR,Paraná,Sul,2018-02-01,0,Complete month,337,45566.35,6959.78
+PR,Paraná,Sul,2018-03-01,0,Complete month,375,51001.01,9035.11
+PR,Paraná,Sul,2018-04-01,0,Complete month,385,66360.76,10430.75
+PR,Paraná,Sul,2018-05-01,0,Complete month,311,46569.48,7914.14
+PR,Paraná,Sul,2018-06-01,0,Complete month,306,42211.86,8036.20
+PR,Paraná,Sul,2018-07-01,0,Complete month,316,45388.75,8741.17
+PR,Paraná,Sul,2018-08-01,0,Complete month,329,38831.70,8083.76
+RJ,Rio de Janeiro,Sudeste,2016-10-01,1,Partial month,43,9187.18,930.74
+RJ,Rio de Janeiro,Sudeste,2017-01-01,0,Complete month,96,12683.20,2064.25
+RJ,Rio de Janeiro,Sudeste,2017-02-01,0,Complete month,242,32304.59,5594.76
+RJ,Rio de Janeiro,Sudeste,2017-03-01,0,Complete month,386,55034.14,8306.23
+RJ,Rio de Janeiro,Sudeste,2017-04-01,0,Complete month,334,57889.84,7146.72
+RJ,Rio de Janeiro,Sudeste,2017-05-01,0,Complete month,485,74628.81,10831.64
+RJ,Rio de Janeiro,Sudeste,2017-06-01,0,Complete month,408,54330.51,8713.72
+RJ,Rio de Janeiro,Sudeste,2017-07-01,0,Complete month,558,77247.59,12779.45
+RJ,Rio de Janeiro,Sudeste,2017-08-01,0,Complete month,554,78232.35,12261.64
+RJ,Rio de Janeiro,Sudeste,2017-09-01,0,Complete month,604,94455.98,13972.58
+RJ,Rio de Janeiro,Sudeste,2017-10-01,0,Complete month,660,96958.51,15279.13
+RJ,Rio de Janeiro,Sudeste,2017-11-01,0,Complete month,1035,150222.04,24910.81
+RJ,Rio de Janeiro,Sudeste,2017-12-01,0,Complete month,776,117170.96,18504.94
+RJ,Rio de Janeiro,Sudeste,2018-01-01,0,Complete month,878,120853.03,20760.88
+RJ,Rio de Janeiro,Sudeste,2018-02-01,0,Complete month,904,115509.79,20716.18
+RJ,Rio de Janeiro,Sudeste,2018-03-01,0,Complete month,906,117848.50,23163.78
+RJ,Rio de Janeiro,Sudeste,2018-04-01,0,Complete month,834,123281.40,21382.32
+RJ,Rio de Janeiro,Sudeste,2018-05-01,0,Complete month,829,126767.20,19606.75
+RJ,Rio de Janeiro,Sudeste,2018-06-01,0,Complete month,715,102568.67,19403.53
+RJ,Rio de Janeiro,Sudeste,2018-07-01,0,Complete month,713,99527.34,20051.69
+RJ,Rio de Janeiro,Sudeste,2018-08-01,0,Complete month,737,94921.79,17662.40
+RN,Rio Grande do Norte,Nordeste,2016-10-01,1,Partial month,4,728.69,152.65
+RN,Rio Grande do Norte,Nordeste,2017-01-01,0,Complete month,5,1124.87,143.26
+RN,Rio Grande do Norte,Nordeste,2017-02-01,0,Complete month,8,398.90,249.71
+RN,Rio Grande do Norte,Nordeste,2017-03-01,0,Complete month,13,1741.72,362.88
+RN,Rio Grande do Norte,Nordeste,2017-04-01,0,Complete month,10,1243.87,321.38
+RN,Rio Grande do Norte,Nordeste,2017-05-01,0,Complete month,17,4683.56,899.31
+RN,Rio Grande do Norte,Nordeste,2017-06-01,0,Complete month,12,1241.36,351.70
+RN,Rio Grande do Norte,Nordeste,2017-07-01,0,Complete month,27,3193.99,984.26
+RN,Rio Grande do Norte,Nordeste,2017-08-01,0,Complete month,20,2545.41,727.94
+RN,Rio Grande do Norte,Nordeste,2017-09-01,0,Complete month,24,3445.94,734.50
+RN,Rio Grande do Norte,Nordeste,2017-10-01,0,Complete month,23,4202.47,1149.55
+RN,Rio Grande do Norte,Nordeste,2017-11-01,0,Complete month,43,8469.30,1581.00
+RN,Rio Grande do Norte,Nordeste,2017-12-01,0,Complete month,30,3168.45,930.05
+RN,Rio Grande do Norte,Nordeste,2018-01-01,0,Complete month,45,5807.94,1401.58
+RN,Rio Grande do Norte,Nordeste,2018-02-01,0,Complete month,23,3204.87,926.15
+RN,Rio Grande do Norte,Nordeste,2018-03-01,0,Complete month,39,7383.63,1712.18
+RN,Rio Grande do Norte,Nordeste,2018-04-01,0,Complete month,32,6001.74,1517.10
+RN,Rio Grande do Norte,Nordeste,2018-05-01,0,Complete month,22,4233.02,765.84
+RN,Rio Grande do Norte,Nordeste,2018-06-01,0,Complete month,36,6563.45,1927.38
+RN,Rio Grande do Norte,Nordeste,2018-07-01,0,Complete month,29,8415.43,1264.30
+RN,Rio Grande do Norte,Nordeste,2018-08-01,0,Complete month,20,5236.37,757.38
+RO,Rondônia,Norte,2017-01-01,0,Complete month,3,682.19,143.32
+RO,Rondônia,Norte,2017-02-01,0,Complete month,10,1622.16,429.80
+RO,Rondônia,Norte,2017-03-01,0,Complete month,16,1864.86,658.82
+RO,Rondônia,Norte,2017-04-01,0,Complete month,8,968.58,224.24
+RO,Rondônia,Norte,2017-05-01,0,Complete month,8,551.46,277.42
+RO,Rondônia,Norte,2017-06-01,0,Complete month,10,1800.92,510.14
+RO,Rondônia,Norte,2017-07-01,0,Complete month,10,1083.72,344.92
+RO,Rondônia,Norte,2017-08-01,0,Complete month,14,2236.88,579.09
+RO,Rondônia,Norte,2017-09-01,0,Complete month,16,4197.99,740.29
+RO,Rondônia,Norte,2017-10-01,0,Complete month,14,1657.95,727.06
+RO,Rondônia,Norte,2017-11-01,0,Complete month,17,5852.16,1205.31
+RO,Rondônia,Norte,2017-12-01,0,Complete month,11,1949.58,460.78
+RO,Rondônia,Norte,2018-01-01,0,Complete month,20,2286.76,803.34
+RO,Rondônia,Norte,2018-02-01,0,Complete month,13,1579.38,530.59
+RO,Rondônia,Norte,2018-03-01,0,Complete month,13,2726.89,578.96
+RO,Rondônia,Norte,2018-04-01,0,Complete month,11,3499.77,585.95
+RO,Rondônia,Norte,2018-05-01,0,Complete month,17,2255.24,902.27
+RO,Rondônia,Norte,2018-06-01,0,Complete month,11,1921.57,497.40
+RO,Rondônia,Norte,2018-07-01,0,Complete month,16,4503.80,745.58
+RO,Rondônia,Norte,2018-08-01,0,Complete month,8,2789.78,446.85
+RR,Roraima,Norte,2016-09-01,1,Partial month,1,72.89,63.34
+RR,Roraima,Norte,2016-10-01,1,Partial month,1,39.70,29.32
+RR,Roraima,Norte,2017-02-01,0,Complete month,2,50.80,57.94
+RR,Roraima,Norte,2017-03-01,0,Complete month,2,270.99,59.82
+RR,Roraima,Norte,2017-04-01,0,Complete month,2,48.95,57.94
+RR,Roraima,Norte,2017-05-01,0,Complete month,2,233.11,84.86
+RR,Roraima,Norte,2017-06-01,0,Complete month,3,93.40,81.78
+RR,Roraima,Norte,2017-07-01,0,Complete month,1,179.90,45.11
+RR,Roraima,Norte,2017-09-01,0,Complete month,1,39.99,25.38
+RR,Roraima,Norte,2017-10-01,0,Complete month,3,388.98,136.17
+RR,Roraima,Norte,2017-11-01,0,Complete month,2,98.64,52.82
+RR,Roraima,Norte,2018-01-01,0,Complete month,1,129.00,33.79
+RR,Roraima,Norte,2018-02-01,0,Complete month,5,199.17,184.84
+RR,Roraima,Norte,2018-03-01,0,Complete month,6,2244.68,398.96
+RR,Roraima,Norte,2018-04-01,0,Complete month,2,712.65,59.36
+RR,Roraima,Norte,2018-05-01,0,Complete month,1,89.90,81.79
+RR,Roraima,Norte,2018-06-01,0,Complete month,5,1331.99,310.42
+RR,Roraima,Norte,2018-07-01,0,Complete month,5,1514.70,445.89
+RS,Rio Grande do Sul,Sul,2016-10-01,1,Partial month,20,3202.32,453.51
+RS,Rio Grande do Sul,Sul,2017-01-01,0,Complete month,53,12189.98,1425.92
+RS,Rio Grande do Sul,Sul,2017-02-01,0,Complete month,104,15832.61,2491.41
+RS,Rio Grande do Sul,Sul,2017-03-01,0,Complete month,147,20091.53,3468.36
+RS,Rio Grande do Sul,Sul,2017-04-01,0,Complete month,137,17195.24,3009.19
+RS,Rio Grande do Sul,Sul,2017-05-01,0,Complete month,206,28407.76,4609.80
+RS,Rio Grande do Sul,Sul,2017-06-01,0,Complete month,219,23942.51,4896.59
+RS,Rio Grande do Sul,Sul,2017-07-01,0,Complete month,245,29106.96,5817.61
+RS,Rio Grande do Sul,Sul,2017-08-01,0,Complete month,299,34295.24,6530.92
+RS,Rio Grande do Sul,Sul,2017-09-01,0,Complete month,277,37202.05,6240.05
+RS,Rio Grande do Sul,Sul,2017-10-01,0,Complete month,247,37561.21,6159.67
+RS,Rio Grande do Sul,Sul,2017-11-01,0,Complete month,417,58699.88,10027.61
+RS,Rio Grande do Sul,Sul,2017-12-01,0,Complete month,280,42179.75,6826.32
+RS,Rio Grande do Sul,Sul,2018-01-01,0,Complete month,373,48482.98,8787.83
+RS,Rio Grande do Sul,Sul,2018-02-01,0,Complete month,365,46525.40,8349.84
+RS,Rio Grande do Sul,Sul,2018-03-01,0,Complete month,416,57558.87,10509.31
+RS,Rio Grande do Sul,Sul,2018-04-01,0,Complete month,349,52500.24,8924.65
+RS,Rio Grande do Sul,Sul,2018-05-01,0,Complete month,351,50841.45,9241.48
+RS,Rio Grande do Sul,Sul,2018-06-01,0,Complete month,304,44093.83,8986.85
+RS,Rio Grande do Sul,Sul,2018-07-01,0,Complete month,311,39621.62,9000.96
+RS,Rio Grande do Sul,Sul,2018-08-01,0,Complete month,295,43028.35,8972.93
+SC,Santa Catarina,Sul,2016-10-01,1,Partial month,9,2238.06,262.66
+SC,Santa Catarina,Sul,2017-01-01,0,Complete month,31,6661.53,639.78
+SC,Santa Catarina,Sul,2017-02-01,0,Complete month,58,6937.85,1210.34
+SC,Santa Catarina,Sul,2017-03-01,0,Complete month,106,18284.46,2315.87
+SC,Santa Catarina,Sul,2017-04-01,0,Complete month,104,11607.20,2217.41
+SC,Santa Catarina,Sul,2017-05-01,0,Complete month,149,23368.69,3403.83
+SC,Santa Catarina,Sul,2017-06-01,0,Complete month,115,13323.33,2760.27
+SC,Santa Catarina,Sul,2017-07-01,0,Complete month,156,18702.26,3358.28
+SC,Santa Catarina,Sul,2017-08-01,0,Complete month,157,22291.82,3787.28
+SC,Santa Catarina,Sul,2017-09-01,0,Complete month,154,25556.03,3620.04
+SC,Santa Catarina,Sul,2017-10-01,0,Complete month,174,21022.55,3751.21
+SC,Santa Catarina,Sul,2017-11-01,0,Complete month,298,40312.90,6685.25
+SC,Santa Catarina,Sul,2017-12-01,0,Complete month,192,24234.89,4135.17
+SC,Santa Catarina,Sul,2018-01-01,0,Complete month,312,38791.63,7387.24
+SC,Santa Catarina,Sul,2018-02-01,0,Complete month,255,31956.15,5826.12
+SC,Santa Catarina,Sul,2018-03-01,0,Complete month,251,36672.24,6468.86
+SC,Santa Catarina,Sul,2018-04-01,0,Complete month,246,44612.56,7196.82
+SC,Santa Catarina,Sul,2018-05-01,0,Complete month,226,35704.00,6074.77
+SC,Santa Catarina,Sul,2018-06-01,0,Complete month,205,32740.72,6314.55
+SC,Santa Catarina,Sul,2018-07-01,0,Complete month,198,31203.58,5996.29
+SC,Santa Catarina,Sul,2018-08-01,0,Complete month,203,32355.83,6033.38
+SE,Sergipe,Nordeste,2016-10-01,1,Partial month,3,285.45,60.47
+SE,Sergipe,Nordeste,2017-01-01,0,Complete month,4,263.80,117.98
+SE,Sergipe,Nordeste,2017-02-01,0,Complete month,12,1861.82,543.16
+SE,Sergipe,Nordeste,2017-03-01,0,Complete month,23,2498.60,712.16
+SE,Sergipe,Nordeste,2017-04-01,0,Complete month,13,2595.17,744.90
+SE,Sergipe,Nordeste,2017-05-01,0,Complete month,11,681.09,378.44
+SE,Sergipe,Nordeste,2017-06-01,0,Complete month,9,1456.51,349.81
+SE,Sergipe,Nordeste,2017-07-01,0,Complete month,13,1372.09,401.10
+SE,Sergipe,Nordeste,2017-08-01,0,Complete month,20,4821.69,835.94
+SE,Sergipe,Nordeste,2017-09-01,0,Complete month,16,2815.29,726.20
+SE,Sergipe,Nordeste,2017-10-01,0,Complete month,22,4294.21,829.08
+SE,Sergipe,Nordeste,2017-11-01,0,Complete month,26,5579.25,1034.14
+SE,Sergipe,Nordeste,2017-12-01,0,Complete month,20,3147.78,904.14
+SE,Sergipe,Nordeste,2018-01-01,0,Complete month,20,3060.20,672.12
+SE,Sergipe,Nordeste,2018-02-01,0,Complete month,15,4486.91,616.19
+SE,Sergipe,Nordeste,2018-03-01,0,Complete month,18,2557.92,946.48
+SE,Sergipe,Nordeste,2018-04-01,0,Complete month,14,3210.42,503.32
+SE,Sergipe,Nordeste,2018-05-01,0,Complete month,8,1083.18,237.41
+SE,Sergipe,Nordeste,2018-06-01,0,Complete month,28,3849.09,1242.87
+SE,Sergipe,Nordeste,2018-07-01,0,Complete month,27,4442.34,1212.81
+SE,Sergipe,Nordeste,2018-08-01,0,Complete month,23,4558.04,1042.75
+SP,São Paulo,Sudeste,2016-09-01,1,Partial month,1,134.97,8.49
+SP,São Paulo,Sudeste,2016-10-01,1,Partial month,102,12808.55,1780.93
+SP,São Paulo,Sudeste,2017-01-01,0,Complete month,294,41485.20,5393.35
+SP,São Paulo,Sudeste,2017-02-01,0,Complete month,630,78130.08,11129.58
+SP,São Paulo,Sudeste,2017-03-01,0,Complete month,991,134271.42,16424.05
+SP,São Paulo,Sudeste,2017-04-01,0,Complete month,895,131192.40,15870.23
+SP,São Paulo,Sudeste,2017-05-01,0,Complete month,1396,175419.60,23986.36
+SP,São Paulo,Sudeste,2017-06-01,0,Complete month,1308,171173.36,22404.37
+SP,São Paulo,Sudeste,2017-07-01,0,Complete month,1570,181968.09,26876.45
+SP,São Paulo,Sudeste,2017-08-01,0,Complete month,1698,198078.30,28422.49
+SP,São Paulo,Sudeste,2017-09-01,0,Complete month,1605,216697.93,27961.89
+SP,São Paulo,Sudeste,2017-10-01,0,Complete month,1754,226121.73,30717.39
+SP,São Paulo,Sudeste,2017-11-01,0,Complete month,2949,355815.00,51039.38
+SP,São Paulo,Sudeste,2017-12-01,0,Complete month,2333,280099.34,38776.84
+SP,São Paulo,Sudeste,2018-01-01,0,Complete month,3016,374404.45,50485.03
+SP,São Paulo,Sudeste,2018-02-01,0,Complete month,2649,309884.78,43451.47
+SP,São Paulo,Sudeste,2018-03-01,0,Complete month,3007,383807.38,52834.05
+SP,São Paulo,Sudeste,2018-04-01,0,Complete month,3043,396601.95,52892.37
+SP,São Paulo,Sudeste,2018-05-01,0,Complete month,3182,434116.39,54525.35
+SP,São Paulo,Sudeste,2018-06-01,0,Complete month,2759,342590.48,51781.35
+SP,São Paulo,Sudeste,2018-07-01,0,Complete month,2744,324517.71,50835.26
+SP,São Paulo,Sudeste,2018-08-01,0,Complete month,3198,394403.11,56646.70
+SP,São Paulo,Sudeste,2018-09-01,1,Partial month,1,145.00,21.46
+TO,Tocantins,Norte,2017-01-01,0,Complete month,2,629.89,46.97
+TO,Tocantins,Norte,2017-02-01,0,Complete month,7,765.60,173.95
+TO,Tocantins,Norte,2017-03-01,0,Complete month,8,727.66,171.53
+TO,Tocantins,Norte,2017-04-01,0,Complete month,14,3192.84,621.63
+TO,Tocantins,Norte,2017-05-01,0,Complete month,18,2124.33,547.54
+TO,Tocantins,Norte,2017-06-01,0,Complete month,8,3965.18,475.94
+TO,Tocantins,Norte,2017-07-01,0,Complete month,1,97.50,29.08
+TO,Tocantins,Norte,2017-08-01,0,Complete month,15,2132.57,385.95
+TO,Tocantins,Norte,2017-09-01,0,Complete month,16,3693.13,706.59
+TO,Tocantins,Norte,2017-10-01,0,Complete month,13,2808.85,429.22
+TO,Tocantins,Norte,2017-11-01,0,Complete month,17,2336.06,742.86
+TO,Tocantins,Norte,2017-12-01,0,Complete month,14,1457.01,435.15
+TO,Tocantins,Norte,2018-01-01,0,Complete month,17,2647.04,689.21
+TO,Tocantins,Norte,2018-02-01,0,Complete month,20,2635.65,722.82
+TO,Tocantins,Norte,2018-03-01,0,Complete month,20,4573.81,1005.82
+TO,Tocantins,Norte,2018-04-01,0,Complete month,19,4291.82,1078.69
+TO,Tocantins,Norte,2018-05-01,0,Complete month,16,2739.99,574.34
+TO,Tocantins,Norte,2018-06-01,0,Complete month,18,4049.42,937.61
+TO,Tocantins,Norte,2018-07-01,0,Complete month,22,2613.67,1181.42
+TO,Tocantins,Norte,2018-08-01,0,Complete month,13,1925.97,739.54
