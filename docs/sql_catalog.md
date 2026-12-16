@@ -576,3 +576,19 @@ Recency is measured from the snapshot date 2018-09-04, using counted orders only
 | b | Minimum size for seller rankings (Q22, Q27, `meets_min_orders`) | **30 delivered orders** (627 sellers qualify) | Late rate and review need delivered orders, so the minimum is counted on the same base |
 | c | Minimum size for category late-rate ranking (Q28) | **100 delivered orders** | Categories are bigger than sellers; this removes tiny categories with noisy rates |
 | d | `top_products.csv` content | all 32,729 sold products with `sales_rank` | Tableau filters to the top N; the export stays reusable |
+
+## 7. Change log (Phase 3)
+
+Every change made after the plan was approved, with the reason for it.
+
+| When | Change | Why |
+| --- | --- | --- |
+| Step 2 | Export column `year_month` renamed to `year_month_key` | `YEAR_MONTH` is a reserved word in MySQL (an `INTERVAL` unit), and `dim_date` already uses `year_month_key`. Keeping one name avoids quoting it everywhere. |
+| Step 2 | `avg_review_score` in `vw_order` is filled only for delivery-eligible orders, like the delivery metrics | The delivered-only rule for reviews (architecture 8.1) then lives in the view itself. Any `AVG()` over any view skips non-delivered orders automatically, so a query cannot apply the rule wrongly. `review_count` stays filled for every order, because it is a plain fact. |
+| Step 2 | `vw_brazil_state` added (27 states with readable names and regions) | The export plan promised readable state names. A view keeps the labels in the database, so the export script stays a plain `SELECT`. |
+| Step 3 | Q04, Q16 and Q24 aliases renamed (`bucket`, `state`, `purchase_month`) | MySQL can resolve a `GROUP BY` name to a select-list alias. An alias with the same name as the grouped column, used together with `GROUPING()`, is ambiguous, and distinct names remove that risk. |
+| Step 3 | Q24 total row shows an empty `is_partial_month` | A `MAX()` over all months put 1 on the `ALL` row, which wrongly suggested the total was a partial month. A total row has no month, so the flag is left empty. |
+| Step 3 | Q01 `expected_from` label for `etl_quality_log` changed from "built by loader" to `etl_quality_log.csv` | The old label was wrong. That table is loaded from the cleaning log CSV, not built by the loader. |
+| Checkpoint B | `docs/dataset.md` reconciliation corrected: 389 → 303 mismatched orders, 99.61% → 99.69% match rate. Q04 header comment updated to match | The profiling notebook compared money as floats, so 86 orders that differ by exactly 1 cent were counted as mismatches. Exact `DECIMAL` arithmetic in Q04 gives 303. The total gap of 165,318.88 BRL is unchanged. Full note in dataset.md. |
+| Checkpoint B | Repeat-customer definition kept at 2+ counted orders | Owner's decision. One definition everywhere, matching architecture 8.2. The 823 same-day repeaters (28.5% of repeaters) are documented as a caveat in `reports/findings_draft.md`. |
+
