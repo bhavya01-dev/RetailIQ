@@ -254,36 +254,49 @@ This reconciliation is one of the strongest things to talk about in an interview
 
 ## 12. Folder structure
 
+*Updated in Phase 3 to show the files that now exist. Items marked (planned) are not built yet.*
+
 ```
 RetailIQ/
 ├── data/
 │   ├── raw/                   # Original Olist CSVs (not on GitHub)
 │   ├── processed/             # Cleaned data (not on GitHub)
-│   └── dashboard_exports/     # CSVs for Tableau
+│   └── dashboard_exports/     # CSVs for Tableau, written by 03_export_csv.py
 ├── notebooks/
 │   ├── 01_data_profiling.ipynb
-│   └── 02_exploratory_analysis.ipynb
+│   └── 02_exploratory_analysis.ipynb   # (planned)
 ├── src/
 │   ├── 01_clean.py
 │   ├── 02_load_mysql.py
-│   ├── 03_export_csv.py
-│   └── 04_validate.py
+│   ├── 03_export_csv.py       # reporting views -> dashboard CSVs
+│   ├── 04_validate.py         # CSV, MySQL load (--mysql) and view (--views) checks
+│   ├── db.py                  # shared MySQL connection, runs .sql files
+│   └── run_queries.py         # runs and times Q01-Q28, records results in the SQL catalog
 ├── sql/
 │   ├── 01_schema.sql
 │   ├── 02_data_quality.sql
 │   ├── 03_sales_analysis.sql
 │   ├── 04_product_analysis.sql
 │   ├── 05_customer_analysis.sql
-│   └── 06_seller_delivery_analysis.sql
+│   ├── 06_seller_delivery_analysis.sql
+│   ├── 07_reporting_views.sql      # vw_ views: every metric rule in one place
+│   └── 08_index_performance.sql    # EXPLAIN ANALYZE with and without indexes
 ├── tableau/
-│   └── screenshots/           # One image per dashboard
+│   └── screenshots/           # One image per dashboard (planned)
 ├── reports/
-│   └── business_insights.md
+│   ├── data_quality_report.md
+│   ├── findings_draft.md      # Phase 3 findings, to verify
+│   └── business_insights.md   # (planned)
 ├── tests/
+│   └── test_exports.py        # pytest reconciliation of the exports
 ├── docs/
-│   ├── project_vision.md
+│   ├── project_vision.md      # (planned)
 │   ├── architecture.md
-│   └── dataset.md             # Grain of each table, metric rules
+│   ├── dataset.md             # Grain of each table, metric rules
+│   ├── schema.md              # MySQL schema design
+│   ├── sql_catalog.md         # Views, 28 queries with results, export plan, change log
+│   ├── index_performance.md   # Index demonstration and explanation
+│   └── tableau_handoff.md     # Data dictionary for the export files
 ├── .env.example
 ├── .gitignore
 ├── requirements.txt
