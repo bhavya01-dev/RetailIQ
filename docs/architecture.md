@@ -321,7 +321,7 @@ State these in the README and the report:
 
 - Keep raw and processed data out of GitHub, since the files are large. Link to the Kaggle page instead.
 - Credit Olist in the README. The dataset is licensed CC BY-NC-SA 4.0 (confirm on the Kaggle page), so keep the project non-commercial and share any adapted data under the same terms.
-- Decide whether to commit the small export CSVs. If you do, include the attribution.
+- Decide whether to commit the small export CSVs. If you do, include the attribution. *Decided at Phase 3 Checkpoint C: the 7 exports under 5 MB are committed, with the attribution in `data/dashboard_exports/README.md`. `customer_summary.csv` and `order_delivery_review.csv` are over 5 MB, so they are git-ignored and rebuilt by the export script.*
 - Never commit credentials. Store the MySQL password in a `.env` file that is listed in `.gitignore`, and provide `.env.example` with placeholder values.
 - Pin library versions in `requirements.txt` so someone else can reproduce your setup.
 

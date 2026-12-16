@@ -150,7 +150,7 @@ See [docs/architecture.md](docs/architecture.md) for the full design.
 | `data/raw/` | Original Olist CSVs (not on GitHub) |
 | `data/processed/` | Cleaned CSVs (not on GitHub) |
 | `notebooks/` | Profiling and exploration notebooks |
-| `data/dashboard_exports/` | CSVs for Tableau (generated, not committed yet) |
+| `data/dashboard_exports/` | CSVs for Tableau. The 7 small files are committed. The 2 files over 5 MB are rebuilt with `src/03_export_csv.py`. |
 | `src/` | ETL, export, query runner and validation scripts |
 | `sql/` | Schema, analysis queries (Q01–Q28), reporting views and index demo |
 | `tests/` | pytest reconciliation tests for the exports |
@@ -159,4 +159,4 @@ See [docs/architecture.md](docs/architecture.md) for the full design.
 
 ## Data and attribution
 
-Data: [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce), licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). This is a non-commercial portfolio project. The raw data is not redistributed in this repository.
+Data: [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce), licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). This is a non-commercial portfolio project. The raw data is not redistributed in this repository. The 7 small aggregated exports in `data/dashboard_exports/` are adapted data and are shared under the same licence, with credit to Olist.
