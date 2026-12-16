@@ -16,3 +16,12 @@ data/processed/*
 
 # macOS
 .DS_Store
+
+# Dashboard exports (decided at Phase 3 Checkpoint C): the 7 small files are
+# committed with the Olist attribution in data/dashboard_exports/README.md.
+# These two are over 5 MB, so they stay local. Rebuild them with:
+#   python src/03_export_csv.py
+data/dashboard_exports/customer_summary.csv
+data/dashboard_exports/order_delivery_review.csv
+# Temporary files the export script writes before swapping them in
+*.csv.tmp
