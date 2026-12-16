@@ -26,9 +26,8 @@ Tableau Public cannot connect to MySQL, so the dashboards are built from aggrega
 - [x] Phase 0: Project setup
 - [x] Phase 1: Data profiling, cleaning and validation
 - [x] Phase 2: MySQL schema, load and load validation
-- [ ] Phase 3: SQL analysis (25–30 queries)
-- [ ] Phase 4: CSV exports and Tableau Public dashboards
-- [ ] Phase 5: Business insights report
+- [x] Phase 3: Reporting views, 28 SQL queries, index demonstration, dashboard CSV exports and export tests
+- [ ] Phase 4: Tableau Public dashboards and business insights report
 
 ## Setup (macOS)
 
@@ -97,9 +96,26 @@ python src/02_load_mysql.py
 # 6. Validate the MySQL load against the CSVs
 python src/04_validate.py --mysql
 #    add --rerun-loader to reload once more and prove nothing changes
+
+# 7. Create the reporting views (safe to re-run; re-run after step 4, which drops them)
+python src/db.py sql/07_reporting_views.sql
+python src/04_validate.py --views          # grain, duplicate keys and totals of every view
+
+# 8. Run the 28 analysis queries with timings (add --update-catalog to refresh docs/sql_catalog.md)
+python src/run_queries.py
+#    or open any sql/02-06 file in MySQL Workbench and run one query at a time
+
+# 9. Optional: index demonstration (drops and restores the 6 analysis indexes)
+mysql -u retailiq_app -p --table < sql/08_index_performance.sql
+
+# 10. Export the dashboard CSVs to data/dashboard_exports/ (safe to re-run)
+python src/03_export_csv.py
+
+# 11. Prove the exports are correct (50 reconciliation tests)
+python -m pytest tests/ -v
 ```
 
-`03_export_csv.py` is added in a later phase. The database design is documented in [docs/schema.md](docs/schema.md).
+Design documents: database [docs/schema.md](docs/schema.md), views, queries and results [docs/sql_catalog.md](docs/sql_catalog.md), indexes [docs/index_performance.md](docs/index_performance.md), and the export data dictionary [docs/tableau_handoff.md](docs/tableau_handoff.md).
 
 ## Data quality in brief
 
@@ -107,6 +123,8 @@ python src/04_validate.py --mysql
 - Product sales are **13,591,643.70 BRL** before and after cleaning, checked by `04_validate.py`.
 - Payments exceed price + freight by 165,318.88 BRL. 98% of that is payments on orders that have no items, almost all of them canceled or unavailable. The full breakdown is in [docs/dataset.md](docs/dataset.md).
 - `review_id` is not unique in the source data. The review key is `review_id` + `order_id`, and MySQL uses a surrogate `review_key`.
+- **Payments vs items:** 99.69% of orders that have both match to within 1 cent. The figure was corrected from 99.61% in Phase 3, after exact `DECIMAL` arithmetic showed that the float-based profiling had miscounted 86 one-cent differences (see dataset.md).
+- **Analysis layer verified:** every reporting view matches its expected grain with no duplicate keys, and carries the same product-sales total of 13,494,400.74 BRL for counted orders. The headline KPIs were recomputed independently in pandas and match MySQL exactly. 50 pytest checks reconcile every export with MySQL and with the processed CSVs.
 - **MySQL load verified:** 551,827 rows across 9 tables. Row counts, exact decimal totals, null counts, orphans (via `LEFT JOIN`), order statuses and a field-by-field spot check all match the CSVs. A second load produces identical table checksums.
 - Details: [reports/data_quality_report.md](reports/data_quality_report.md) and [docs/dataset.md](docs/dataset.md).
 
@@ -114,7 +132,12 @@ python src/04_validate.py --mysql
 
 - **Sales metrics** (sales, order count, AOV) exclude `canceled` and `unavailable` orders, **and orders with no items**. That last exclusion was added after profiling and removes 8 more orders (5 created, 2 invoiced, 1 shipped).
 - **Delivery and review metrics** use only `delivered` orders that have a delivery date (96,470 orders).
-- **Trend charts** use the complete months January 2017 to August 2018. 2016 is sparse, 2016-11 has no orders, and data stops in October 2018.
+- **Trend charts** use the complete months January 2017 to August 2018. 2016 is sparse, 2016-11 has no orders, and data stops in October 2018. Exports flag the other months with `is_partial_month = 1`.
+- **AOV** = product sales ÷ counted orders (freight excluded). **Repeat customer** = 2 or more counted orders by the same `customer_unique_id` (3.04%).
+- **Delivery delay and time** are in calendar days. A delay of 0 or less is on time. Monthly delivery figures use the purchase month.
+- **RFM** uses the snapshot date 2018-09-04, the last counted order plus one day, and the segment rules in architecture section 8.3.
+- **Orders with several sellers or categories** count once for each of them in seller and category order counts. Sales always come from each seller's or category's own items, so sales add up exactly.
+- Every rule is implemented once, in the `vw_` views of `sql/07_reporting_views.sql`.
 
 All metric definitions are in [docs/architecture.md](docs/architecture.md) (section 8).
 
@@ -127,10 +150,12 @@ See [docs/architecture.md](docs/architecture.md) for the full design.
 | `data/raw/` | Original Olist CSVs (not on GitHub) |
 | `data/processed/` | Cleaned CSVs (not on GitHub) |
 | `notebooks/` | Profiling and exploration notebooks |
-| `src/` | ETL and validation scripts |
-| `sql/` | Schema and analysis queries |
-| `reports/` | Data quality report and insights report |
-| `docs/` | Architecture, dataset notes and cleaning rules |
+| `data/dashboard_exports/` | CSVs for Tableau (generated, not committed yet) |
+| `src/` | ETL, export, query runner and validation scripts |
+| `sql/` | Schema, analysis queries (Q01–Q28), reporting views and index demo |
+| `tests/` | pytest reconciliation tests for the exports |
+| `reports/` | Data quality report, draft findings, and later the insights report |
+| `docs/` | Architecture, dataset notes, schema, SQL catalog, index results and Tableau data dictionary |
 
 ## Data and attribution
 
