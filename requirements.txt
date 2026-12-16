@@ -10,3 +10,5 @@ SQLAlchemy==2.1.10
 PyMySQL==1.2.4
 python-dotenv==1.2.4
 cryptography==51.0.1   # needed by PyMySQL for MySQL 8+/9 default authentication (caching_sha2_password)
+# Phase 3: tests
+pytest==9.2.0
