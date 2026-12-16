@@ -8,6 +8,7 @@ Run from the project root:
     python src/04_validate.py                           # checks on the processed CSVs only
     python src/04_validate.py --mysql                   # + checks that MySQL matches the CSVs
     python src/04_validate.py --mysql --rerun-loader    # + reload MySQL and prove nothing changes
+    python src/04_validate.py --views                   # + check the reporting views (sql/07)
 
 The MySQL checks read the CSVs as plain text and do not reuse the loader's code,
 so a bug in the loader cannot hide itself by being repeated on both sides.
@@ -336,11 +337,139 @@ def run_mysql_checks(rerun):
         check_rerun_loader(engine)
 
 
+# ---------------------------------------------------------------------------
+# Reporting-view checks (--views)
+# The expected numbers below are computed from the BASE tables with the
+# metric rules written out again on purpose, so a mistake in a view cannot
+# hide itself by being repeated on both sides.
+# ---------------------------------------------------------------------------
+
+BASE_COUNTED = "o.order_status NOT IN ('canceled', 'unavailable') AND o.has_no_items = 0"
+BASE_DELIVERED = "o.order_status = 'delivered' AND o.order_delivered_customer_date IS NOT NULL"
+BASE_MONTH = "LEFT(o.order_purchase_timestamp, 7)"   # 'YYYY-MM' text, no % characters
+
+# view -> (key columns that define its grain, SQL giving the expected row count from base tables)
+VIEW_GRAIN = {
+    "vw_month": (["month"],
+        "SELECT PERIOD_DIFF(EXTRACT(YEAR_MONTH FROM MAX(order_purchase_date)), "
+        "EXTRACT(YEAR_MONTH FROM MIN(order_purchase_date))) + 1 FROM fact_order"),
+    "vw_brazil_state": (["state_code"], "SELECT 27"),
+    "vw_order": (["order_id"], "SELECT COUNT(*) FROM fact_order"),
+    "vw_order_item": (["order_id", "order_item_id"], "SELECT COUNT(*) FROM fact_order_item"),
+    "vw_delivered_orders": (["order_id"], f"SELECT COUNT(*) FROM fact_order o WHERE {BASE_DELIVERED}"),
+    "vw_monthly_sales": (["month"],
+        "SELECT PERIOD_DIFF(EXTRACT(YEAR_MONTH FROM MAX(order_purchase_date)), "
+        "EXTRACT(YEAR_MONTH FROM MIN(order_purchase_date))) + 1 FROM fact_order"),
+    "vw_monthly_order_status": (["month", "order_status"],
+        f"SELECT COUNT(DISTINCT {BASE_MONTH}, o.order_status) FROM fact_order o"),
+    "vw_state_monthly_sales": (["customer_state", "month"],
+        f"SELECT COUNT(DISTINCT c.customer_state, {BASE_MONTH}) FROM fact_order o "
+        f"JOIN dim_customer c ON c.customer_id = o.customer_id WHERE {BASE_COUNTED}"),
+    "vw_category_monthly": (["product_category", "month"],
+        f"SELECT COUNT(DISTINCT p.product_category_name_english, {BASE_MONTH}) FROM fact_order_item i "
+        f"JOIN fact_order o ON o.order_id = i.order_id JOIN dim_product p ON p.product_id = i.product_id "
+        f"WHERE {BASE_COUNTED}"),
+    "vw_product_summary": (["product_id"],
+        f"SELECT COUNT(DISTINCT i.product_id) FROM fact_order_item i "
+        f"JOIN fact_order o ON o.order_id = i.order_id WHERE {BASE_COUNTED}"),
+    "vw_customer_summary": (["customer_unique_id"],
+        f"SELECT COUNT(DISTINCT c.customer_unique_id) FROM fact_order o "
+        f"JOIN dim_customer c ON c.customer_id = o.customer_id WHERE {BASE_COUNTED}"),
+    "vw_customer_cohorts": (["cohort_month", "months_since_first_order"], None),   # computed in pandas
+    "vw_seller_summary": (["seller_id"],
+        f"SELECT COUNT(DISTINCT i.seller_id) FROM fact_order_item i "
+        f"JOIN fact_order o ON o.order_id = i.order_id WHERE {BASE_COUNTED}"),
+}
+
+# view -> SQL for the product-sales total it carries (counted orders only)
+VIEW_SALES_TOTALS = {
+    "vw_order": "SELECT SUM(product_sales) FROM vw_order WHERE is_counted_order = 1",
+    "vw_monthly_sales": "SELECT SUM(product_sales) FROM vw_monthly_sales",
+    "vw_state_monthly_sales": "SELECT SUM(product_sales) FROM vw_state_monthly_sales",
+    "vw_category_monthly": "SELECT SUM(product_sales) FROM vw_category_monthly",
+    "vw_product_summary": "SELECT SUM(product_sales) FROM vw_product_summary",
+    "vw_customer_summary": "SELECT SUM(product_sales) FROM vw_customer_summary",
+    "vw_seller_summary": "SELECT SUM(product_sales) FROM vw_seller_summary",
+}
+
+
+def expected_cohort_rows(engine):
+    """Number of (cohort month, months since first order) pairs, computed in pandas from base tables."""
+    people = pd.read_sql(
+        f"SELECT c.customer_unique_id AS person, {BASE_MONTH} AS ym FROM fact_order o "
+        f"JOIN dim_customer c ON c.customer_id = o.customer_id WHERE {BASE_COUNTED}", engine)
+    months = pd.PeriodIndex(people["ym"], freq="M")
+    people["month_number"] = months.year * 12 + months.month
+    people["cohort_number"] = people.groupby("person")["month_number"].transform("min")
+    pairs = people.assign(offset=people["month_number"] - people["cohort_number"])[["cohort_number", "offset"]]
+    return len(pairs.drop_duplicates())
+
+
+def run_view_checks():
+    import time
+    from db import get_engine
+    engine = get_engine()
+    with engine.connect() as conn:
+        for view, (keys, expected_sql) in VIEW_GRAIN.items():
+            started = time.perf_counter()
+            actual = scalar(conn, f"SELECT COUNT(*) FROM {view}")
+            seconds = time.perf_counter() - started
+            expected = scalar(conn, expected_sql) if expected_sql else expected_cohort_rows(engine)
+            check(f"view {view}: rows = grain count ({seconds:.2f}s)", f"{expected:,}", f"{actual:,}",
+                  actual == expected)
+            key_list = ", ".join(keys)
+            dupes = scalar(conn, f"SELECT COUNT(*) FROM (SELECT {key_list} FROM {view} "
+                                 f"GROUP BY {key_list} HAVING COUNT(*) > 1) d")
+            check(f"view {view}: no duplicate ({key_list})", 0, dupes, dupes == 0)
+
+        # Exact product-sales total for counted orders, from base tables
+        base_sales = scalar(conn, f"SELECT SUM(i.price) FROM fact_order_item i "
+                                  f"JOIN fact_order o ON o.order_id = i.order_id WHERE {BASE_COUNTED}")
+        for view, sql in VIEW_SALES_TOTALS.items():
+            total = scalar(conn, sql)
+            check(f"view {view}: product sales = base total", f"{base_sales:,.2f}", f"{total:,.2f}",
+                  total == base_sales)
+
+        # Payments are carried on vw_order for every order
+        base_pay = scalar(conn, "SELECT SUM(payment_value) FROM fact_payment")
+        view_pay = scalar(conn, "SELECT SUM(payment_total) FROM vw_order")
+        check("view vw_order: payment total = base total", f"{base_pay:,.2f}", f"{view_pay:,.2f}",
+              base_pay == view_pay)
+
+        # Order counts by rule
+        for flag, rule in [("is_counted_order", BASE_COUNTED), ("is_delivery_eligible", BASE_DELIVERED)]:
+            expected = scalar(conn, f"SELECT COUNT(*) FROM fact_order o WHERE {rule}")
+            actual = scalar(conn, f"SELECT SUM({flag}) FROM vw_order")
+            check(f"view vw_order: SUM({flag}) = base rule", f"{expected:,}", f"{actual:,}", expected == actual)
+
+        # Status chart covers every order
+        status_total = scalar(conn, "SELECT SUM(orders) FROM vw_monthly_order_status")
+        check("view vw_monthly_order_status: orders sum to all orders", "99,441", f"{status_total:,}",
+              status_total == scalar(conn, "SELECT COUNT(*) FROM fact_order"))
+
+        # Delivery and review metrics exist only on eligible orders
+        leaks = scalar(conn, "SELECT COUNT(*) FROM vw_order WHERE is_delivery_eligible = 0 AND "
+                             "(delay_days IS NOT NULL OR avg_review_score IS NOT NULL OR is_late IS NOT NULL)")
+        check("view vw_order: no delivery/review metric on non-eligible orders", 0, leaks, leaks == 0)
+
+        # Every delivered order with a review has a review score
+        missing = scalar(conn, "SELECT COUNT(*) FROM vw_delivered_orders "
+                               "WHERE review_count > 0 AND avg_review_score IS NULL")
+        check("view vw_delivered_orders: score present when a review exists", 0, missing, missing == 0)
+
+        # Every customer and seller state has a readable name
+        unnamed = scalar(conn, "SELECT (SELECT COUNT(*) FROM vw_customer_summary WHERE state_name IS NULL) + "
+                               "(SELECT COUNT(*) FROM vw_seller_summary WHERE state_name IS NULL)")
+        check("view state names: every customer and seller state is named", 0, unnamed, unnamed == 0)
+
+
 def main():
     parser = argparse.ArgumentParser(description="Validate the processed CSVs and, optionally, the MySQL load.")
     parser.add_argument("--mysql", action="store_true", help="also check that MySQL matches the processed CSVs")
     parser.add_argument("--rerun-loader", action="store_true",
                         help="also reload MySQL a second time and prove counts, checksums and totals do not change")
+    parser.add_argument("--views", action="store_true",
+                        help="also check the reporting views (grain, duplicate keys, totals against base tables)")
     args = parser.parse_args()
 
     tables = load_processed()
@@ -351,6 +480,8 @@ def main():
     check_cleaning_rules(tables)
     if args.mysql or args.rerun_loader:
         run_mysql_checks(rerun=args.rerun_loader)
+    if args.views:
+        run_view_checks()
 
     report = pd.DataFrame(results)
     with pd.option_context("display.max_colwidth", 70, "display.width", 160):
